@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mochiya Sakura — Mochi Jepang Premium Handmade</title>
+<meta name="description" content="Mochi Jepang premium handmade, lembut selembut salju. Dibuat fresh setiap hari dengan bahan pilihan. Gratis ongkir min. 100rb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+/* ============ ROOT & RESET ============ */
+:root{
+  --pink-50:#fff5f9; --pink-100:#ffe8f1; --pink-200:#ffd0e2; --pink-300:#ffb3cf;
+  --pink-400:#ff8fb8; --pink-500:#f4659a; --pink-600:#e0417c; --pink-700:#b62a5f;
+  --ink:#3f2432; --ink-soft:#7d5a6b; --gold:#e6b884; --cream:#fffaf7;
+  --shadow:0 20px 50px -20px rgba(214,51,108,.35);
+  --shadow-sm:0 8px 24px -10px rgba(214,51,108,.28);
+  --radius:24px; --header-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+body{
+  font-family:'Zen Maru Gothic',system-ui,sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.65;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+::selection{background:var(--pink-300);color:#fff}
+body.locked{overflow:hidden}
+
+/* scrollbar */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--pink-50)}
+::-webkit-scrollbar-thumb{background:var(--pink-300);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink-400)}
+
+/* ============ HELPERS ============ */
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.95rem 1.9rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s,background .28s,color .28s;
+  will-change:transform;position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--pink-500),var(--pink-600));
+  color:#fff;box-shadow:0 12px 28px -10px rgba(224,65,124,.75);
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 34px -10px rgba(224,65,124,.85)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-ghost{
+  background:#fff;color:var(--pink-600);border:2px solid var(--pink-200);
+  box-shadow:var(--shadow-sm);
+}
+.btn-ghost:hover{border-color:var(--pink-400);transform:translateY(-3px);background:var(--pink-50)}
+.btn.full{width:100%}
+.jp{font-family:'Yuji Syuku',serif;letter-spacing:.08em}
+
+.section{padding:clamp(64px,9vw,120px) 0;position:relative}
+.sec-head{text-align:center;max-width:660px;margin:0 auto clamp(38px,5vw,64px)}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--pink-600);
+  background:var(--pink-100);padding:.42rem 1rem;border-radius:999px;margin-bottom:1rem;
+}
+.sec-title{font-size:clamp(1.9rem,4.2vw,2.9rem);font-weight:900;line-height:1.18;letter-spacing:-.02em}
+.sec-title em{font-style:normal;color:var(--pink-500);position:relative}
+.sec-title em::after{
+  content:'';position:absolute;left:0;right:0;bottom:.08em;height:.32em;
+  background:var(--pink-200);border-radius:99px;z-index:-1;opacity:.85;
+}
+.sec-sub{color:var(--ink-soft);margin-top:.9rem;font-size:1.02rem}
+
+/* ============ SAKURA PETALS ============ */
+.sakura-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.petal{
+  position:absolute;top:-8vh;width:14px;height:14px;
+  background:linear-gradient(135deg,#ffd6e6,#ff9ec4);
+  border-radius:100% 0 100% 0;opacity:0;
+  animation:fall linear infinite;
+  will-change:transform;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  8%{opacity:.85}
+  90%{opacity:.7}
+  100%{transform:translate3d(var(--drift),112vh,0) rotate(760deg);opacity:0}
+}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;
+  display:flex;align-items:center;transition:all .4s ease;
+}
+header.scrolled{
+  background:rgba(255,250,247,.82);backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:0 8px 30px -18px rgba(214,51,108,.5);
+  height:66px;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:100%}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:900;font-size:1.22rem;letter-spacing:-.02em}
+.logo-mark{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;
+  background:linear-gradient(135deg,var(--pink-300),var(--pink-500));
+  box-shadow:0 8px 18px -8px rgba(224,65,124,.9);
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+.logo:hover .logo-mark{transform:rotate(-16deg) scale(1.1)}
+.logo small{display:block;font-size:.6rem;letter-spacing:.28em;color:var(--pink-500);font-weight:700;margin-top:-4px}
+.nav-links{display:flex;gap:.35rem;align-items:center}
+.nav-links a{
+  padding:.55rem .95rem;border-radius:999px;font-size:.9rem;font-weight:500;
+  color:var(--ink-soft);transition:.28s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:50%;bottom:4px;width:0;height:2px;
+  background:var(--pink-500);border-radius:9px;transition:.3s;transform:translateX(-50%);
+}
+.nav-links a:hover{color:var(--pink-600);background:var(--pink-50)}
+.nav-links a:hover::after{width:22px}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.cart-btn{
+  position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;box-shadow:var(--shadow-sm);font-size:1.15rem;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+}
+.cart-btn:hover{transform:translateY(-3px);box-shadow:0 14px 26px -12px rgba(224,65,124,.7)}
+.cart-count{
+  position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;
+  background:var(--pink-600);color:#fff;border-radius:999px;font-size:.68rem;font-weight:900;
+  display:grid;place-items:center;border:2px solid var(--cream);transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.cart-count.show{transform:scale(1)}
+.cart-count.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);place-items:center;gap:5px}
+.burger span{display:block;width:19px;height:2px;background:var(--ink);border-radius:9px;transition:.32s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;top:var(--header-h);left:0;right:0;z-index:99;
+  background:rgba(255,250,247,.97);backdrop-filter:blur(20px);
+  padding:1rem 5% 1.6rem;box-shadow:0 24px 40px -24px rgba(214,51,108,.6);
+  transform:translateY(-120%);transition:transform .42s cubic-bezier(.22,1,.36,1);
+  display:none;flex-direction:column;gap:.25rem;border-bottom:1px solid var(--pink-100);
+}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu a{padding:.9rem 1rem;border-radius:14px;font-weight:600;transition:.25s}
+.mobile-menu a:hover{background:var(--pink-100);color:var(--pink-600)}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;
+  padding:calc(var(--header-h) + 40px) 0 90px;overflow:hidden;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(255,179,207,.55),transparent 46%),
+    radial-gradient(circle at 12% 78%,rgba(255,224,235,.9),transparent 52%),
+    linear-gradient(180deg,#fff8fb 0%,var(--cream) 70%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,143,184,.24) 1.2px,transparent 1.2px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%);
+  opacity:.7;
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;position:relative;z-index:2}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.48rem 1.05rem;border-radius:999px;
+  background:#fff;box-shadow:var(--shadow-sm);font-size:.8rem;font-weight:700;color:var(--pink-600);
+  margin-bottom:1.4rem;border:1px solid var(--pink-100);
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{
+  font-size:clamp(2.4rem,5.4vw,4.1rem);line-height:1.08;font-weight:900;letter-spacing:-.035em;
+  margin-bottom:1.15rem;
+}
+.hero h1 .hl{
+  color:var(--pink-500);position:relative;display:inline-block;
+}
+.hero h1 .hl::after{
+  content:'';position:absolute;left:-2%;right:-2%;bottom:.06em;height:.3em;
+  background:linear-gradient(90deg,var(--pink-200),var(--pink-300));
+  border-radius:99px;z-index:-1;transform:rotate(-1.2deg);
+}
+.hero p.lead{font-size:1.06rem;color:var(--ink-soft);max-width:480px;margin-bottom:2rem}
+.hero-cta{display:flex;gap:.85rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.hero-stats{display:flex;gap:2.2rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;font-weight:900;color:var(--pink-600);line-height:1.2}
+.stat span{font-size:.78rem;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+
+/* hero visual */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:440px}
+.glow{
+  position:absolute;width:82%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,179,207,.75),transparent 68%);
+  filter:blur(30px);animation:breathe 6s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.plate{
+  position:relative;width:min(390px,86%);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(150deg,#fff,#ffe9f2 55%,#ffd0e2);
+  box-shadow:0 40px 70px -30px rgba(198,45,102,.55), inset 0 -14px 34px rgba(224,65,124,.14), inset 0 12px 26px #fff;
+  display:grid;place-items:center;
+  animation:floatY 6s ease-in-out infinite;
+}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.plate::before{
+  content:'';position:absolute;inset:9%;border-radius:50%;
+  border:2px dashed rgba(224,65,124,.22);
+}
+.big-mochi{
+  position:relative;width:62%;aspect-ratio:1/.94;
+  border-radius:52% 52% 46% 46%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 33% 24%,#fff 0%,#ffe3ee 38%,#ff9ec4 100%);
+  box-shadow:inset -16px -22px 40px rgba(196,50,110,.18), 0 30px 42px -18px rgba(198,45,102,.6);
+}
+.big-mochi::after{
+  content:'';position:absolute;left:15%;top:12%;width:24%;height:16%;
+  border-radius:50%;background:rgba(255,255,255,.85);filter:blur(4px);transform:rotate(-22deg);
+}
+.face{position:absolute;inset:0;z-index:2}
+.face .eye{
+  position:absolute;top:46%;width:9px;height:13px;border-radius:50%;background:#4a2438;
+  animation:blink 4.6s infinite;
+}
+.face .eye.l{left:33%} .face .eye.r{right:33%}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.face .blush{
+  position:absolute;top:56%;width:26px;height:14px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,110,160,.75),transparent 72%);filter:blur(2px);
+}
+.face .blush.l{left:19%} .face .blush.r{right:19%}
+.face .mouth{
+  position:absolute;top:57%;left:50%;transform:translateX(-50%);
+  width:14px;height:8px;border-bottom:2.5px solid #4a2438;border-radius:0 0 14px 14px;
+}
+.float-card{
+  position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  padding:.7rem 1rem;border-radius:16px;box-shadow:0 18px 34px -18px rgba(150,30,80,.5);
+  font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:.5rem;
+  border:1px solid rgba(255,255,255,.9);white-space:nowrap;
+}
+.fc1{top:6%;left:-4%;animation:floatY 5s ease-in-out infinite .3s}
+.fc2{bottom:16%;right:-6%;animation:floatY 6.5s ease-in-out infinite .8s}
+.fc3{bottom:2%;left:2%;animation:floatY 7s ease-in-out infinite 1.4s}
+
+/* wave divider */
+.wave{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;z-index:3}
+.wave svg{width:100%;height:auto;display:block}
+
+/* ============ MARQUEE ============ */
+.marquee{
+  background:linear-gradient(90deg,var(--pink-600),var(--pink-500),var(--pink-600));
+  color:#fff;padding:.9rem 0;overflow:hidden;position:relative;
+  transform:rotate(-.6deg);margin:0 -1%;width:102%;
+}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:scrollX 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-weight:800;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:3rem}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ============ FEATURES ============ */
+.features{background:linear-gradient(180deg,var(--cream),#fff)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem}
+.feat{
+  background:#fff;border-radius:var(--radius);padding:2rem 1.6rem;text-align:center;
+  border:1px solid var(--pink-100);box-shadow:var(--shadow-sm);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,border-color .4s;
+  position:relative;overflow:hidden;
+}
+.feat::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(255,179,207,.4),transparent 60%);
+  opacity:0;transition:opacity .5s;
+}
+.feat:hover{transform:translateY(-8px);box-shadow:0 26px 50px -24px rgba(224,65,124,.6);border-color:var(--pink-200)}
+.feat:hover::before{opacity:1}
+.feat-icon{
+  width:64px;height:64px;margin:0 auto 1.1rem;border-radius:20px;display:grid;place-items:center;
+  font-size:1.7rem;background:linear-gradient(135deg,var(--pink-100),var(--pink-200));
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1);position:relative;
+}
+.feat:hover .feat-icon{transform:rotate(-10deg) scale(1.1)}
+.feat h3{font-size:1.05rem;margin-bottom:.5rem;position:relative}
+.feat p{font-size:.88rem;color:var(--ink-soft);position:relative}
+
+/* ============ PRODUCTS ============ */
+.products{background:#fff;position:relative;overflow:hidden}
+.products::before{
+  content:'もち';position:absolute;font-family:'Yuji Syuku',serif;font-size:26rem;
+  color:var(--pink-50);right:-4rem;top:2rem;z-index:0;pointer-events:none;line-height:1;
+}
+.filters{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.6rem;position:relative;z-index:2}
+.filter{
+  padding:.62rem 1.4rem;border-radius:999px;font-size:.86rem;font-weight:700;
+  background:var(--pink-50);color:var(--ink-soft);border:1.5px solid var(--pink-100);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.filter:hover{background:var(--pink-100);color:var(--pink-600);transform:translateY(-2px)}
+.filter.active{
+  background:linear-gradient(135deg,var(--pink-500),var(--pink-600));color:#fff;
+  border-color:transparent;box-shadow:0 10px 22px -10px rgba(224,65,124,.85);
+}
+.prod-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+  gap:1.6rem;position:relative;z-index:2;
+}
+.card{
+  background:#fff;border-radius:26px;overflow:hidden;
+  border:1px solid var(--pink-100);box-shadow:0 10px 30px -20px rgba(150,30,80,.5);
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 32px 56px -28px rgba(224,65,124,.65);border-color:var(--pink-200)}
+.card-art{
+  position:relative;aspect-ratio:1/.88;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#fff, color-mix(in srgb,var(--c1) 70%,#fff) 55%, var(--c1));
+}
+.card-art::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 88%,rgba(255,255,255,.6),transparent 46%);
+}
+.card-badge{
+  position:absolute;top:12px;left:12px;z-index:3;
+  background:linear-gradient(135deg,var(--pink-500),var(--pink-600));color:#fff;
+  font-size:.66rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  padding:.34rem .72rem;border-radius:999px;box-shadow:0 8px 16px -8px rgba(224,65,124,.95);
+}
+.quick{
+  position:absolute;bottom:12px;left:50%;transform:translate(-50%,130%);
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);color:var(--pink-600);
+  padding:.55rem 1.2rem;border-radius:999px;font-size:.78rem;font-weight:800;
+  box-shadow:0 12px 24px -12px rgba(150,30,80,.7);transition:transform .42s cubic-bezier(.22,1,.36,1);
+  z-index:3;white-space:nowrap;
+}
+.card:hover .quick{transform:translate(-50%,0)}
+/* mochi illustration */
+.mochi-art{position:relative;width:100%;height:100%;display:grid;place-items:center;z-index:2}
+.m-body{
+  width:66%;aspect-ratio:1/.92;position:relative;
+  border-radius:52% 52% 46% 46%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 34% 25%,#fff 0%,var(--c1) 42%,var(--c2) 100%);
+  box-shadow:inset -12px -18px 32px rgba(0,0,0,.09), 0 22px 32px -16px rgba(180,60,110,.55);
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+}
+.card:hover .m-body{transform:scale(1.07) rotate(-3deg)}
+.m-body::before{
+  content:'';position:absolute;left:15%;top:13%;width:26%;height:17%;
+  border-radius:50%;background:rgba(255,255,255,.8);filter:blur(3px);transform:rotate(-20deg);
+}
+.m-body::after{
+  content:'';position:absolute;left:50%;bottom:12%;transform:translateX(-50%);
+  width:46%;height:8px;border-radius:50%;background:rgba(0,0,0,.07);filter:blur(4px);
+}
+.card-body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card-jp{font-family:'Yuji Syuku',serif;font-size:.82rem;color:var(--pink-500);letter-spacing:.14em}
+.card-body h3{font-size:1.02rem;font-weight:800;line-height:1.35}
+.card-rate{font-size:.76rem;color:var(--ink-soft);display:flex;align-items:center;gap:.35rem}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.85rem;gap:.6rem}
+.price{font-weight:900;font-size:1.02rem;color:var(--pink-600);line-height:1.2}
+.price s{display:block;font-size:.72rem;color:#b9a3ae;font-weight:600}
+.add{
+  width:42px;height:42px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink-500),var(--pink-600));color:#fff;font-size:1.35rem;font-weight:400;
+  box-shadow:0 10px 20px -9px rgba(224,65,124,.95);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+}
+.add:hover{transform:scale(1.14) rotate(90deg);box-shadow:0 16px 26px -10px rgba(224,65,124,1)}
+.add:active{transform:scale(.92)}
+.card.hide{display:none}
+
+/* ============ TESTIMONIALS ============ */
+.testi{background:linear-gradient(180deg,#fff,var(--pink-50))}
+.testi-track-wrap{overflow:hidden;position:relative;margin-inline:-2%;padding-inline:2%}
+.testi-track{display:flex;gap:1.4rem;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform}
+.testi-card{
+  flex:0 0 calc(33.333% - .94rem);background:#fff;border-radius:24px;padding:1.8rem;
+  border:1px solid var(--pink-100);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:.9rem;
+}
+.stars{color:#f9b23c;letter-spacing:2px;font-size:.95rem}
+.testi-card p{font-size:.93rem;color:var(--ink-soft);font-style:italic;flex:1}
+.testi-user{display:flex;align-items:center;gap:.75rem;border-top:1px dashed var(--pink-200);padding-top:.9rem}
+.avatar{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,var(--pink-400),var(--pink-600));font-size:.95rem;flex:0 0 auto;
+}
+.testi-user b{display:block;font-size:.9rem}
+.testi-user span{font-size:.74rem;color:var(--ink-soft)}
+.slider-nav{display:flex;justify-content:center;gap:.6rem;margin-top:2rem}
+.slider-btn{
+  width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;font-size:1.1rem;color:var(--pink-600);
+  transition:.3s cubic-bezier(.34,1.56,.64,1);border:1px solid var(--pink-100);
+}
+.slider-btn:hover{background:var(--pink-500);color:#fff;transform:translateY(-3px);border-color:transparent}
+.slider-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;background:#fff;color:var(--pink-600)}
+
+/* ============ FAQ ============ */
+.faq{background:var(--pink-50)}
+.faq-list{max-width:800px;margin-inline:auto;display:flex;flex-direction:column;gap:.85rem}
+.faq-item{
+  background:#fff;border-radius:18px;border:1px solid var(--pink-100);overflow:hidden;
+  transition:box-shadow .35s,border-color .35s;
+}
+.faq-item.open{box-shadow:0 18px 40px -24px rgba(224,65,124,.7);border-color:var(--pink-200)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.2rem 1.5rem;text-align:left;font-weight:700;font-size:.96rem;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--pink-600)}
+.faq-icon{
+  width:28px;height:28px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:var(--pink-100);color:var(--pink-600);font-size:1.1rem;font-weight:400;
+  transition:transform .38s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--pink-500);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.22,1,.36,1)}
+.faq-a p{padding:0 1.5rem 1.3rem;font-size:.9rem;color:var(--ink-soft)}
+
+/* ============ CONTACT ============ */
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.contact-info h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900;line-height:1.2;margin-bottom:1rem;letter-spacing:-.02em}
+.contact-info p{color:var(--ink-soft);margin-bottom:2rem;font-size:.98rem}
+.info-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.35rem}
+.info-icon{
+  width:48px;height:48px;border-radius:15px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink-100),var(--pink-200));font-size:1.2rem;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.info-item:hover .info-icon{transform:rotate(-8deg) scale(1.08)}
+.info-item b{display:block;font-size:.85rem;color:var(--pink-600);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.15rem}
+.info-item span{font-size:.94rem;color:var(--ink-soft)}
+.form-card{
+  background:linear-gradient(160deg,#fff,var(--pink-50));
+  border-radius:28px;padding:clamp(1.6rem,3vw,2.5rem);
+  border:1px solid var(--pink-100);box-shadow:0 30px 60px -34px rgba(224,65,124,.55);
+}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.8rem;font-weight:800;margin-bottom:.42rem;color:var(--ink);letter-spacing:.03em}
+.field input,.field select,.field textarea{
+  width:100%;padding:.85rem 1.05rem;border-radius:14px;border:1.5px solid var(--pink-100);
+  background:#fff;font-size:.92rem;transition:border-color .3s,box-shadow .3s,transform .3s;
+  font-family:inherit;resize:vertical;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--pink-400);
+  box-shadow:0 0 0 4px rgba(255,143,184,.2);transform:translateY(-1px);
+}
+.field input::placeholder,.field textarea::placeholder{color:#c4aebb}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* ============ FOOTER ============ */
+footer{background:#2c1722;color:#e8d5df;padding:clamp(3rem,6vw,4.5rem) 0 0;position:relative;overflow:hidden}
+footer::before{
+  content:'';position:absolute;top:-40%;right:-10%;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,65,124,.28),transparent 68%);filter:blur(40px);
+}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:2.4rem;position:relative;z-index:2}
+.foot-brand .logo{color:#fff;margin-bottom:1rem}
+.foot-brand p{font-size:.88rem;color:#b99dad;max-width:280px;margin-bottom:1.4rem}
+.socials{display:flex;gap:.6rem}
+.socials a{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);transition:.32s cubic-bezier(.34,1.56,.64,1);font-size:.95rem;
+}
+.socials a:hover{background:var(--pink-500);transform:translateY(-4px) rotate(-8deg)}
+.foot-col h4{color:#fff;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.1rem}
+.foot-col li{margin-bottom:.62rem}
+.foot-col a{font-size:.88rem;color:#b99dad;transition:.28s;display:inline-block}
+.foot-col a:hover{color:var(--pink-300);transform:translateX(5px)}
+.newsletter p{font-size:.88rem;color:#b99dad;margin-bottom:1rem}
+.nl-form{display:flex;gap:.5rem;background:rgba(255,255,255,.07);padding:.35rem;border-radius:999px}
+.nl-form input{
+  flex:1;background:none;border:0;padding:.6rem 1rem;font-size:.85rem;color:#fff;outline:none;
+}
+.nl-form input::placeholder{color:#8f7386}
+.nl-form button{
+  width:42px;height:42px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink-500),var(--pink-600));color:#fff;transition:.32s;
+}
+.nl-form button:hover{transform:rotate(-16deg) scale(1.08)}
+.foot-bottom{
+  margin-top:3rem;padding:1.4rem 0;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.8rem;color:#8f7386;position:relative;z-index:2;
+}
+.foot-bottom a:hover{color:var(--pink-300)}
+
+/* ============ CART DRAWER ============ */
+.overlay{
+  position:fixed;inset:0;background:rgba(44,23,34,.5);backdrop-filter:blur(4px);
+  z-index:200;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;
+}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:210;
+  background:var(--cream);display:flex;flex-direction:column;
+  transform:translateX(105%);transition:transform .5s cubic-bezier(.22,1,.36,1);
+  box-shadow:-30px 0 60px -30px rgba(44,23,34,.6);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  padding:1.4rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--pink-100);background:#fff;
+}
+.drawer-head h3{font-size:1.1rem;font-weight:900;display:flex;align-items:center;gap:.5rem}
+.close-btn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--pink-50);color:var(--pink-600);font-size:1.25rem;transition:.3s;
+}
+.close-btn:hover{background:var(--pink-200);transform:rotate(90deg)}
+.drawer-body{flex:1;overflow-y:auto;padding:1.2rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--ink-soft)}
+.cart-empty .em{font-size:3rem;display:block;margin-bottom:1rem;opacity:.5}
+.cart-item{
+  display:flex;gap:.9rem;background:#fff;padding:.85rem;border-radius:18px;
+  border:1px solid var(--pink-100);animation:slideIn .4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.ci-art{
+  width:66px;height:66px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,#fff,var(--c1) 60%,var(--c2));
+}
+.ci-art .m-body{width:70%;box-shadow:none}
+.ci-art .m-body::before,.ci-art .m-body::after{display:none}
+.ci-info{flex:1;min-width:0}
+.ci-info h4{font-size:.88rem;font-weight:800;margin-bottom:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-size{font-size:.72rem;color:var(--ink-soft);margin-bottom:.45rem}
+.ci-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.qty{display:flex;align-items:center;gap:.1rem;background:var(--pink-50);border-radius:999px;padding:.2rem}
+.qty button{
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;
+  color:var(--pink-600);font-weight:900;transition:.25s;
+}
+.qty button:hover{background:var(--pink-200)}
+.qty span{min-width:26px;text-align:center;font-size:.85rem;font-weight:800}
+.ci-price{font-size:.88rem;font-weight:900;color:var(--pink-600)}
+.ci-del{font-size:.72rem;color:#b9a3ae;transition:.25s;margin-top:.3rem}
+.ci-del:hover{color:#e0417c}
+.drawer-foot{
+  padding:1.2rem 1.5rem 1.5rem;background:#fff;border-top:1px solid var(--pink-100);
+}
+.sum-row{display:flex;justify-content:space-between;font-size:.88rem;color:var(--ink-soft);margin-bottom:.5rem}
+.sum-row.total{
+  font-size:1.1rem;font-weight:900;color:var(--ink);padding-top:.7rem;
+  border-top:1px dashed var(--pink-200);margin-top:.5rem;margin-bottom:1rem;
+}
+.sum-row.total span:last-child{color:var(--pink-600)}
+.ship-note{
+  font-size:.75rem;color:var(--pink-600);background:var(--pink-50);padding:.55rem .8rem;
+  border-radius:12px;margin-bottom:.9rem;text-align:center;font-weight:600;
+}
+
+/* ============ MODAL ============ */
+.modal{
+  position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:1.2rem;
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{
+  background:var(--cream);border-radius:28px;width:min(860px,100%);max-height:90vh;overflow-y:auto;
+  position:relative;transform:scale(.92) translateY(20px);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 40px 90px -40px rgba(44,23,34,.7);
+}
+.modal.open .modal-box{transform:scale(1) translateY(0)}
+.modal-close{
+  position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);
+  font-size:1.3rem;color:var(--pink-600);transition:.3s;
+}
+.modal-close:hover{transform:rotate(90deg);background:var(--pink-200)}
+.modal-grid{display:grid;grid-template-columns:1fr 1.05fr}
+.modal-art{
+  display:grid;place-items:center;min-height:320px;position:relative;
+  background:radial-gradient(circle at 50% 38%,#fff,var(--c1) 58%,var(--c2));
+  border-radius:28px 0 0 28px;
+}
+.modal-art .m-body{width:56%}
+.modal-info{padding:clamp(1.5rem,3vw,2.4rem)}
+.modal-info h2{font-size:1.5rem;font-weight:900;line-height:1.25;margin:.25rem 0 .5rem}
+.modal-info .desc{font-size:.9rem;color:var(--ink-soft);margin:.9rem 0 1.3rem}
+.opt-label{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);display:block;margin-bottom:.55rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.chip{
+  padding:.5rem 1rem;border-radius:999px;font-size:.8rem;font-weight:700;
+  background:#fff;border:1.5px solid var(--pink-100);color:var(--ink-soft);transition:.3s;
+}
+.chip:hover{border-color:var(--pink-300)}
+.chip.active{background:var(--pink-500);border-color:var(--pink-500);color:#fff;box-shadow:0 8px 18px -8px rgba(224,65,124,.9)}
+.modal-buy{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.modal-price{font-size:1.35rem;font-weight:900;color:var(--pink-600)}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);
+  background:#2c1722;color:#fff;padding:.9rem 1.5rem;border-radius:999px;
+  font-size:.87rem;font-weight:700;z-index:400;display:flex;align-items:center;gap:.6rem;
+  box-shadow:0 22px 44px -18px rgba(44,23,34,.8);transition:transform .5s cubic-bezier(.22,1,.36,1);
+  white-space:nowrap;max-width:92vw;
+}
+.toast.show{transform:translate(-50%,0)}
+.toast .ic{color:#4ade80;font-size:1rem}
+
+/* ============ FLOATING CART (mobile) ============ */
+.fab{
+  position:fixed;bottom:22px;right:20px;z-index:90;width:58px;height:58px;border-radius:50%;
+  display:none;place-items:center;font-size:1.35rem;color:#fff;
+  background:linear-gradient(135deg,var(--pink-500),var(--pink-600));
+  box-shadow:0 16px 34px -12px rgba(224,65,124,.95);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.fab:active{transform:scale(.92)}
+.fab .cart-count{top:-2px;right:-2px}
+
+/* ============ REVEAL (Diperbaiki agar langsung terlihat) ============ */
+.reveal{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+/* Animasi opsional jika JS berjalan */
+.reveal.animate{opacity:0;transform:translateY(34px)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:2.5rem}
+  .hero p.lead{margin-inline:auto}
+  .hero-cta,.hero-stats{justify-content:center}
+  .hero-visual{order:-1;min-height:340px}
+  .plate{width:min(300px,72%)}
+  .fc1{left:-2%;top:2%} .fc2{right:-2%} .fc3{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:2.2rem}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .testi-card{flex:0 0 calc(50% - .7rem)}
+  .modal-grid{grid-template-columns:1fr}
+  .modal-art{border-radius:28px 28px 0 0;min-height:230px}
+  .modal-art .m-body{width:44%}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .burger{display:grid}
+  .mobile-menu{display:flex}
+  .fab{display:grid}
+  .hero{min-height:auto;padding-top:calc(var(--header-h) + 28px)}
+  .testi-card{flex:0 0 100%}
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+  .card-body{padding:.9rem .9rem 1.1rem}
+  .card-body h3{font-size:.9rem}
+  .price{font-size:.9rem}
+  .add{width:36px;height:36px;font-size:1.1rem}
+  .quick{display:none}
+  .row-2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-stats{gap:1.6rem}
+  .stat b{font-size:1.25rem}
+  .drawer{width:100%}
+  .products::before{font-size:16rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SAKURA ===== -->
+<div class="sakura-layer" id="sakura"></div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <nav class="nav wrap">
+    <a href="#home" class="logo">
+      <span class="logo-mark">🍡</span>
+      <span>Mochiya<small>SAKURA</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="openCart" aria-label="Buka keranjang">
+        🛍️ <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">🏠 Beranda</a>
+  <a href="#tentang">🌸 Tentang Kami</a>
+  <a href="#menu">🍡 Menu Mochi</a>
+  <a href="#testimoni">⭐ Testimoni</a>
+  <a href="#faq">❓ FAQ</a>
+  <a href="#kontak">✉️ Kontak & Pesan</a>
+</div>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <span class="badge"><span class="dot"></span> Handmade fresh setiap hari · Jakarta</span>
+      <h1>Mochi Lembut<br><span class="hl">Selembut Salju</span><br>Jepang Asli</h1>
+      <p class="lead">Dibuat dari beras mochiko premium &amp; isian pasta autentik. Sekali gigit, lumer di mulut — persis seperti yang kamu temukan di jalanan Kyoto. 🌸</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">Pesan Sekarang →</a>
+        <a href="#tentang" class="btn btn-ghost">Kenali Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b data-count="2400">0</b><span>Pelanggan Happy</span></div>
+        <div class="stat"><b data-count="18">0</b><span>Varian Rasa</span></div>
+        <div class="stat"><b data-count="49" data-suffix="/5">0</b><span>Rating Rata-rata</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glow"></div>
+      <div class="plate">
+        <div class="big-mochi">
+          <div class="face">
+            <span class="eye l"></span><span class="eye r"></span>
+            <span class="blush l"></span><span class="blush r"></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc1">⭐ 4.9/5 · 2.400+ review</div>
+      <div class="float-card fc2">🌸 100% Halal &amp; Fresh</div>
+      <div class="float-card fc3">🚚 Free ongkir 100rb+</div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#fff" d="M0,50 C240,100 420,0 720,35 C1020,70 1200,10 1440,45 L1440,90 L0,90 Z"></path></svg>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>100% HALAL <b>✦</b> FRESH SETIAP HARI <b>✦</b> BAHAN PREMIUM JEPANG <b>✦</b> TANPA PENGAWET <b>✦</b> GRATIS ONGKIR MIN. 100RB <b>✦</b> HANDMADE WITH LOVE <b>✦</b></span>
+    <span>100% HALAL <b>✦</b> FRESH SETIAP HARI <b>✦</b> BAHAN PREMIUM JEPANG <b>✦</b> TANPA PENGAWET <b>✦</b> GRATIS ONGKIR MIN. 100RB <b>✦</b> HANDMADE WITH LOVE <b>✦</b></span>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="section features" id="tentang">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">🌸 Kenapa Mochiya Sakura</span>
+      <h2 class="sec-title">Bukan Sekadar Mochi,<br>Ini <em>Pengalaman Jepang</em></h2>
+      <p class="sec-sub">Kami menjaga setiap detail — dari butiran beras hingga sentuhan terakhir — agar kamu merasakan Jepang di setiap gigitan.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="feat-icon">🍚</div><h3>Beras Mochiko Asli</h3><p>Impor langsung dari Niigata, Jepang. Tekstur kenyal alami tanpa bahan kimia.</p></div>
+      <div class="feat reveal"><div class="feat-icon">🌿</div><h3>Isian Pasta Premium</h3><p>Matcha Uji, azuki merah, dan buah asli — dimasak harian dalam batch kecil.</p></div>
+      <div class="feat reveal"><div class="feat-icon">❄️</div><h3>Fresh &amp; Dingin</h3><p>Dikemas dengan ice gel. Sampai di tanganmu dalam kondisi sempurna.</p></div>
+      <div class="feat reveal"><div class="feat-icon">🚚</div><h3>Same Day Delivery</h3><p>Order sebelum jam 14.00, sampai hari yang sama di area Jabodetabek.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="section products" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">🍡 Menu Kami</span>
+      <h2 class="sec-title">Pilih <em>Mochi Favoritmu</em></h2>
+      <p class="sec-sub">18 varian rasa, dari klasik hingga edisi musiman. Semua dibuat dengan resep otentik Jepang.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter active" data-filter="all">Semua</button>
+      <button class="filter" data-filter="klasik">Klasik</button>
+      <button class="filter" data-filter="premium">Premium</button>
+      <button class="filter" data-filter="musiman">Musiman</button>
+    </div>
+
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testi" id="testimoni">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">⭐ Kata Mereka</span>
+      <h2 class="sec-title">Sudah <em>2.400+ Pelanggan</em> Jatuh Cinta</h2>
+      <p class="sec-sub">Cerita nyata dari mereka yang sudah mencoba kelembutan Mochiya Sakura.</p>
+    </div>
+    <div class="testi-track-wrap reveal">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Matcha azuki-nya juara! Nggak terlalu manis, matchanya beneran berasa. Teksturnya lembut banget, beda sama mochi di mall."</p>
+          <div class="testi-user"><div class="avatar">RA</div><div><b>Rina Astuti</b><span>Jakarta Selatan</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Pesan buat hampers kantor, packagingnya cantik banget dan rapi. Semua pada nanya beli di mana. Recommended!"</p>
+          <div class="testi-user"><div class="avatar">DP</div><div><b>Dimas Pratama</b><span>Bekasi</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Sakura ichigo-nya bikin nostalgia ke Jepang. Wangi bunganya pas, nggak artifisial. Repeat order terus sih ini mah."</p>
+          <div class="testi-user"><div class="avatar">SW</div><div><b>Sari Wulandari</b><span>Depok</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Anak-anak suka banget yang ramune soda. Warnanya lucu, rasanya unik. Pengiriman juga cepat, masih dingin pas sampai."</p>
+          <div class="testi-user"><div class="avatar">AH</div><div><b>Ahmad Hidayat</b><span>Tangerang</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Kurogoma-nya autentik banget! Wijen hitamnya wangi dan creamy. Buat pencinta matcha &amp; goma, ini wajib coba."</p>
+          <div class="testi-user"><div class="avatar">ML</div><div><b>Maya Lestari</b><span>Jakarta Pusat</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-nav reveal">
+      <button class="slider-btn" id="prevTesti" aria-label="Sebelumnya">←</button>
+      <button class="slider-btn" id="nextTesti" aria-label="Berikutnya">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">❓ FAQ</span>
+      <h2 class="sec-title">Ada <em>Pertanyaan?</em></h2>
+      <p class="sec-sub">Hal-hal yang paling sering ditanyakan pelanggan kami.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">Berapa lama mochi bisa disimpan?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Mochi kami dibuat tanpa pengawet, jadi paling enak dikonsumsi dalam 2 hari setelah diterima. Simpan di kulkas (suhu 4°C) dalam wadah tertutup agar tetap lembut hingga 4 hari. Jangan dibekukan karena tekstur akan berubah.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah produk sudah halal?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Ya, 100% halal. Semua bahan yang kami gunakan bersertifikat halal, bebas alkohol, dan tidak mengandung babi. Dapur produksi kami juga sudah tersertifikasi PIRT.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bagaimana cara pengiriman dan ongkirnya?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Kami melayani same-day delivery Jabodetabek (order sebelum 14.00) dan pengiriman reguler ke seluruh Indonesia dengan ice gel + bubble wrap. Ongkir mulai Rp15.000, dan GRATIS untuk pembelian minimal Rp100.000.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bisa pesan dalam jumlah besar untuk acara?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Tentu! Kami melayani pesanan hampers, wedding favor, dan corporate gift mulai 50 pcs. Ada harga khusus dan custom packaging dengan logo kamu. Hubungi kami via WhatsApp untuk penawaran.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Metode pembayaran apa saja yang tersedia?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Transfer bank (BCA, Mandiri, BRI), e-wallet (GoPay, OVO, DANA, ShopeePay), QRIS, dan COD untuk area tertentu. Konfirmasi otomatis melalui WhatsApp.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact" id="kontak">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="sec-tag">✉️ Hubungi Kami</span>
+      <h2>Siap Coba Kelembutan <em style="font-style:normal;color:var(--pink-500)">Mochiya Sakura?</em></h2>
+      <p>Isi form di samping atau langsung hubungi kami. Tim kami siap membalas dalam 15 menit di jam operasional (08.00–21.00 WIB).</p>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div><b>Butik</b><span>Jl. Kemang Raya No. 27, Jakarta Selatan</span></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div><b>WhatsApp</b><span>+62 896-6914-1572</span></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div><b>Email</b><span>hello@mochiyasakura.id</span></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div><b>Jam Operasional</b><span>Setiap hari · 08.00 – 21.00 WIB</span></div>
+      </div>
+    </div>
+
+    <form class="form-card reveal" id="contactForm">
+      <div class="row-2">
+        <div class="field">
+          <label for="cName">Nama Lengkap</label>
+          <input type="text" id="cName" placeholder="Nama kamu" required>
+        </div>
+        <div class="field">
+          <label for="cPhone">Nomor WhatsApp</label>
+          <input type="tel" id="cPhone" placeholder="08xxxxxxxxxx" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cProduct">Produk yang Diminati</label>
+        <select id="cProduct">
+          <option value="">— Pilih varian —</option>
+          <option>Mochi Sakura Ichigo</option>
+          <option>Mochi Matcha Azuki</option>
+          <option>Mochi Kurogoma</option>
+          <option>Mochi Yuzu Honey</option>
+          <option>Mochi Chocolate Ume</option>
+          <option>Mochi Vanilla Momo</option>
+          <option>Mochi Tiramisu Kyoto</option>
+          <option>Mochi Ramune Soda</option>
+          <option>Hampers / Pesanan Besar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cMsg">Pesan</label>
+        <textarea id="cMsg" rows="4" placeholder="Ceritakan kebutuhanmu, jumlah pesanan, atau pertanyaan..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary full">Kirim Pesan 🌸</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="logo"><span class="logo-mark">🍡</span><span>Mochiya<small>SAKURA</small></span></a>
+        <p>Mochi Jepang premium handmade, dibuat fresh setiap hari dengan bahan pilihan dari Niigata. Selembut salju, seotentik Kyoto.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+          <a href="#" aria-label="Shopee">🛒</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#menu">Produk</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+      <div class="foot-col newsletter">
+        <h4>Newsletter</h4>
+        <p>Dapatkan promo &amp; varian baru duluan. No spam, janji! 🌸</p>
+        <form class="nl-form" id="nlForm">
+          <input type="email" placeholder="email@kamu.com" required>
+          <button type="submit" aria-label="Berlangganan">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Mochiya Sakura. Dibuat dengan 🤍 di Jakarta.</span>
+      <span>Made in Indonesia · Inspired by Japan</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FAB ===== -->
+<button class="fab" id="fabCart" aria-label="Keranjang">🛍️<span class="cart-count" id="fabCount">0</span></button>
+
+<!-- ===== OVERLAY ===== -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ===== CART DRAWER ===== -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>🛍️ Keranjangmu</h3>
+    <button class="close-btn" id="closeCart" aria-label="Tutup">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
+    <div class="modal-grid">
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-info">
+        <div class="card-jp" id="modalJp"></div>
+        <h2 id="modalName"></h2>
+        <div class="card-rate" id="modalRate"></div>
+        <p class="desc" id="modalDesc"></p>
+        <span class="opt-label">Ukuran</span>
+        <div class="chips" id="sizeChips">
+          <button class="chip active" data-size="reguler">Reguler · 6 pcs</button>
+          <button class="chip" data-size="large">Large · 12 pcs</button>
+        </div>
+        <span class="opt-label">Jumlah</span>
+        <div class="modal-buy">
+          <div class="qty">
+            <button id="qMinus">−</button>
+            <span id="qVal">1</span>
+            <button id="qPlus">+</button>
+          </div>
+          <div class="modal-price" id="modalPrice">Rp0</div>
+        </div>
+        <button class="btn btn-primary full" id="modalAdd">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"><span class="ic">✓</span><span id="toastMsg">Ditambahkan</span></div>
+
+<script>
+/* =========================================================
+   DATA
+========================================================= */
+const PRODUCTS = [
+  {id:1, name:'Mochi Sakura Ichigo', jp:'さくら苺', cat:'klasik', price:45000, old:55000, rating:4.9, sold:'1.2rb', badge:'Best Seller',
+   c1:'#ffd9e6', c2:'#ff9ec4',
+   desc:'Mochi lembut berbalut pasta stroberi segar dengan sentuhan ekstrak bunga sakura asli. Manisnya pas, wangi floral-nya bikin nagih.'},
+  {id:2, name:'Mochi Matcha Azuki', jp:'抹茶小豆', cat:'klasik', price:42000, old:0, rating:4.9, sold:'980', badge:'Favorit',
+   c1:'#e2f0cc', c2:'#a8cf7a',
+   desc:'Matcha Uji kelas ceremonial dipadu pasta azuki merah tradisional. Pahit lembut matcha berpadu manis kacang merah — kombinasi legendaris Jepang.'},
+  {id:3, name:'Mochi Kurogoma', jp:'黒胡麻', cat:'premium', price:48000, old:0, rating:4.8, sold:'640', badge:'',
+   c1:'#e2dee5', c2:'#9c94a3',
+   desc:'Wijen hitam sangrai yang dihaluskan halus, menghasilkan rasa nutty yang dalam dan creamy. Untuk pencinta rasa autentik.'},
+  {id:4, name:'Mochi Yuzu Honey', jp:'柚子蜂蜜', cat:'musiman', price:47000, old:0, rating:4.9, sold:'410', badge:'Baru',
+   c1:'#fff0b8', c2:'#ffcf4d',
+   desc:'Jeruk yuzu asli dari Kochi berpadu madu akasia. Segar, citrusy, dengan keasaman yang menyegarkan. Edisi terbatas musim semi.'},
+  {id:5, name:'Mochi Chocolate Ume', jp:' chocolate 梅', cat:'premium', price:46000, old:0, rating:4.7, sold:'720', badge:'',
+   c1:'#e8cbbb', c2:'#b07a5c',
+   desc:'Cokelat Belgia premium dilelehkan dengan sedikit ekstrak plum Jepang (ume). Rasa cokelat yang dewasa dengan aftertaste buah yang unik.'},
+  {id:6, name:'Mochi Vanilla Momo', jp:'バニラ桃', cat:'klasik', price:43000, old:0, rating:4.8, sold:'880', badge:'',
+   c1:'#ffe4d4', c2:'#ffb08f',
+   desc:'Pasta peach putih yang juicy dengan krim vanilla Madagascar. Lembut, creamy, dan manis yang menenangkan.'},
+  {id:7, name:'Mochi Tiramisu Kyoto', jp:'ティラミス', cat:'premium', price:52000, old:62000, rating:5.0, sold:'520', badge:'Premium',
+   c1:'#eddbc7', c2:'#b98c6a',
+   desc:'Perpaduan mochi Jepang dengan tiramisu Italia. Kopi arabika, mascarpone, dan taburan bubuk kakao — fusion yang bikin jatuh cinta.'},
+  {id:8, name:'Mochi Ramune Soda', jp:'ラムネ', cat:'musiman', price:47000, old:0, rating:4.8, sold:'350', badge:'Unik',
+   c1:'#d8efff', c2:'#8ecdf5',
+   desc:'Terinspirasi minuman soda legendaris Jepang. Rasa soda yang bergelembur di lidah dengan warna biru pastel yang instagramable.'}
+];
+
+const SHIPPING = 15000;
+const FREE_SHIP_MIN = 100000;
+const WA_NUMBER = '6281234567890';
+
+/* =========================================================
+   HELPERS
+========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const rupiah = n => 'Rp' + n.toLocaleString('id-ID');
+
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  $('#toastMsg').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* =========================================================
+   SAKURA PETALS
+========================================================= */
+(function petals(){
+  const layer = $('#sakura');
+  const n = window.innerWidth < 760 ? 12 : 20;
+  for(let i=0;i<n;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random()*10;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (9 + Math.random()*10) + 's';
+    p.style.animationDelay = (-Math.random()*18) + 's';
+    p.style.setProperty('--drift', (Math.random()*220 - 110) + 'px');
+    p.style.opacity = 0.5 + Math.random()*0.4;
+    layer.appendChild(p);
+  }
+})();
+
+/* =========================================================
+   HEADER SCROLL
+========================================================= */
+const header = $('#header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+}, {passive:true});
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+const burger = $('#burger'), mobileMenu = $('#mobileMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}));
+
+/* =========================================================
+   RENDER PRODUCTS
+========================================================= */
+const grid = $('#prodGrid');
+
+function mochiHTML(){
+  return '<div class="mochi-art"><div class="m-body"></div></div>';
+}
+
+function renderProducts(filter = 'all'){
+  grid.innerHTML = '';
+  PRODUCTS.filter(p => filter === 'all' || p.cat === filter).forEach((p, i) => {
+    const card = document.createElement('article');
+    card.className = 'card'; // Hapus class reveal agar langsung tampil
+    card.dataset.cat = p.cat;
+    card.innerHTML = `
+      <div class="card-art" style="--c1:${p.c1};--c2:${p.c2}">
+        ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+        ${mochiHTML()}
+        <button class="quick" data-view="${p.id}">Lihat Detail</button>
+      </div>
+      <div class="card-body">
+        <div class="card-jp">${p.jp}</div>
+        <h3>${p.name}</h3>
+        <div class="card-rate">⭐ ${p.rating} · ${p.sold} terjual</div>
+        <div class="card-foot">
+          <div class="price">${rupiah(p.price)}${p.old ? `<s>${rupiah(p.old)}</s>` : ''}</div>
+          <button class="add" data-add="${p.id}" aria-label="Tambah ${p.name}">+</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // bind
+  $$('[data-add]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    addToCart(+b.dataset.add, 'reguler', 1);
+  }));
+  $$('[data-view]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    openModal(+b.dataset.view);
+  }));
+  $$('.card-art').forEach(a => a.addEventListener('click', () => {
+    const btn = a.querySelector('[data-view]');
+    if(btn) openModal(+btn.dataset.view);
+  }));
+}
+renderProducts();
+
+/* =========================================================
+   FILTER
+========================================================= */
+$$('.filter').forEach(f => f.addEventListener('click', () => {
+  $$('.filter').forEach(x => x.classList.remove('active'));
+  f.classList.add('active');
+  renderProducts(f.dataset.filter);
+}));
+
+/* =========================================================
+   REVEAL ON SCROLL (DIPERBAIKI)
+   Hanya jalan jika JS aktif, dan jika gagal elemen tetap terlihat
+========================================================= */
+function initReveal() {
+  const reveals = $$('.reveal');
+  // Tambahkan class animate untuk memicu animasi, tapi jangan sembunyikan jika tidak perlu
+  reveals.forEach(el => el.classList.add('animate'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if(en.isIntersecting){
+        en.target.classList.add('in');
+        observer.unobserve(en.target);
+      }
+    });
+  }, {threshold:0.1});
+
+  reveals.forEach(el => observer.observe(el));
+  
+  // Fallback: Jika dalam 1 detik elemen belum muncul (misal di luar viewport),
+  // paksa muncul agar tidak kosong saat di-scroll
+  setTimeout(() => {
+    reveals.forEach(el => {
+      if(!el.classList.contains('in')) {
+        el.classList.add('in');
+      }
+    });
+  }, 1000);
+}
+// Jalankan setelah render produk
+setTimeout(initReveal, 100);
+
+/* =========================================================
+   COUNTERS
+========================================================= */
+(function counters(){
+  const els = $$('[data-count]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const el = en.target;
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      let cur = 0;
+      const step = target / 60;
+      const tick = () => {
+        cur += step;
+        if(cur < target){
+          el.textContent = Math.floor(cur).toLocaleString('id-ID');
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target.toLocaleString('id-ID') + suffix;
+        }
+      };
+      tick();
+      io.unobserve(el);
+    });
+  }, {threshold:0.5});
+  els.forEach(e => io.observe(e));
+})();
+
+/* =========================================================
+   CART
+========================================================= */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('mochiya_cart')) || []; } catch(e){ cart = []; }
+
+function saveCart(){ localStorage.setItem('mochiya_cart', JSON.stringify(cart)); }
+
+function cartKey(id, size){ return id + '|' + size; }
+
+function addToCart(id, size, qty){
+  const key = cartKey(id, size);
+  const found = cart.find(c => cartKey(c.id, c.size) === key);
+  if(found) found.qty += qty;
+  else cart.push({id, size, qty});
+  saveCart();
+  updateCartUI(true);
+  const p = PRODUCTS.find(x => x.id === id);
+  toast(`${p.name} masuk keranjang 🌸`);
+}
+
+function changeQty(id, size, delta){
+  const key = cartKey(id, size);
+  const item = cart.find(c => cartKey(c.id, c.size) === key);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) cart = cart.filter(c => cartKey(c.id, c.size) !== key);
+  saveCart();
+  updateCartUI();
+}
+
+function removeItem(id, size){
+  cart = cart.filter(c => cartKey(c.id, c.size) !== cartKey(id, size));
+  saveCart();
+  updateCartUI();
+  toast('Item dihapus dari keranjang');
+}
+
+function cartCount(){ return cart.reduce((s, c) => s + c.qty, 0); }
+
+function cartSubtotal(){
+  return cart.reduce((s, c) => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    if(!p) return s;
+    const unit = c.size === 'large' ? Math.round(p.price * 1.9 / 500) * 500 : p.price;
+    return s + unit * c.qty;
+  }, 0);
+}
+
+function updateCartUI(pop){
+  const count = cartCount();
+  ['#cartCount', '#fabCount'].forEach(sel => {
+    const el = $(sel);
+    if(!el) return;
+    el.textContent = count;
+    el.classList.toggle('show', count > 0);
+    if(pop){
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+  });
+  renderCart();
+}
+
+function renderCart(){
+  const body = $('#cartBody');
+  const foot = $('#cartFoot');
+
+  if(cart.length === 0){
+    body.innerHTML = `
+      <div class="cart-empty">
+        <span class="em">🍡</span>
+        <h4 style="font-weight:800;margin-bottom:.4rem;color:var(--ink)">Keranjang masih kosong</h4>
+        <p style="font-size:.86rem">Yuk pilih mochi favoritmu dulu~</p>
+      </div>`;
+    foot.innerHTML = `<button class="btn btn-ghost full" onclick="document.getElementById('closeCart').click();document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Lihat Menu 🍡</button>`;
+    return;
+  }
+
+  body.innerHTML = cart.map(c => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    if(!p) return '';
+    const unit = c.size === 'large' ? Math.round(p.price * 1.9 / 500) * 500 : p.price;
+    return `
+      <div class="cart-item">
+        <div class="ci-art" style="--c1:${p.c1};--c2:${p.c2}"><div class="m-body"></div></div>
+        <div class="ci-info">
+          <h4>${p.name}</h4>
+          <div class="ci-size">${c.size === 'large' ? 'Large · 12 pcs' : 'Reguler · 6 pcs'}</div>
+          <div class="ci-bottom">
+            <div class="qty">
+              <button data-minus="${p.id}" data-size="${c.size}">−</button>
+              <span>${c.qty}</span>
+              <button data-plus="${p.id}" data-size="${c.size}">+</button>
+            </div>
+            <div class="ci-price">${rupiah(unit * c.qty)}</div>
+          </div>
+          <button class="ci-del" data-del="${p.id}" data-size="${c.size}">Hapus</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  const sub = cartSubtotal();
+  const ship = sub >= FREE_SHIP_MIN ? 0 : SHIPPING;
+  const total = sub + ship;
+
+  foot.innerHTML = `
+    <div class="sum-row"><span>Subtotal</span><span>${rupiah(sub)}</span></div>
+    <div class="sum-row"><span>Ongkir</span><span>${ship === 0 ? 'GRATIS 🎉' : rupiah(ship)}</span></div>
+    ${sub < FREE_SHIP_MIN ? `<div class="ship-note">Tambah ${rupiah(FREE_SHIP_MIN - sub)} lagi untuk GRATIS ONGKIR!</div>` : `<div class="ship-note">Selamat! Kamu dapat GRATIS ONGKIR 🎉</div>`}
+    <div class="sum-row total"><span>Total</span><span>${rupiah(total)}</span></div>
+    <button class="btn btn-primary full" id="checkoutBtn">Checkout via WhatsApp 💬</button>
+  `;
+
+  // bindings
+  $$('[data-plus]').forEach(b => b.addEventListener('click', () => changeQty(+b.dataset.plus, b.dataset.size, 1)));
+  $$('[data-minus]').forEach(b => b.addEventListener('click', () => changeQty(+b.dataset.minus, b.dataset.size, -1)));
+  $$('[data-del]').forEach(b => b.addEventListener('click', () => removeItem(+b.dataset.del, b.dataset.size)));
+
+  $('#checkoutBtn').addEventListener('click', checkout);
+}
+
+function checkout(){
+  if(cart.length === 0) return;
+  const sub = cartSubtotal();
+  const ship = sub >= FREE_SHIP_MIN ? 0 : SHIPPING;
+  let msg = 'Halo Mochiya Sakura! 🌸%0A%0ASaya ingin pesan:%0A';
+  cart.forEach(c => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    const unit = c.size === 'large' ? Math.round(p.price * 1.9 / 500) * 500 : p.price;
+    msg += `• ${p.name} (${c.size === 'large' ? 'Large 12pcs' : 'Reguler 6pcs'}) x${c.qty} = ${rupiah(unit*c.qty)}%0A`;
+  });
+  msg += `%0ASubtotal: ${rupiah(sub)}`;
+  msg += `%0AOngkir: ${ship === 0 ? 'GRATIS' : rupiah(ship)}`;
+  msg += `%0A*Total: ${rupiah(sub + ship)}*%0A%0ANama: %0AAlamat: %0AMetode bayar: `;
+  window.open(`https://wa.me/${089669141572}?text=${msg}`, '_blank');
+  toast('Membuka WhatsApp... 💬');
+}
+
+/* cart drawer open/close */
+const drawer = $('#drawer'), overlay = $('#overlay');
+function openDrawer(){
+  drawer.classList.add('open');
+  overlay.classList.add('show');
+  document.body.classList.add('locked');
+}
+function closeDrawer(){
+  drawer.classList.remove('open');
+  overlay.classList.remove('show');
+  document.body.classList.remove('locked');
+}
+$('#openCart').addEventListener('click', openDrawer);
+$('#fabCart').addEventListener('click', openDrawer);
+$('#closeCart').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+
+updateCartUI();
+
+/* =========================================================
+   PRODUCT MODAL
+========================================================= */
+let modalState = {id:1, size:'reguler', qty:1};
+
+function openModal(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if(!p) return;
+  modalState = {id, size:'reguler', qty:1};
+
+  const art = $('#modalArt');
+  art.style.setProperty('--c1', p.c1);
+  art.style.setProperty('--c2', p.c2);
+  art.innerHTML = '<div class="mochi-art"><div class="m-body"></div></div>';
+
+  $('#modalJp').textContent = p.jp;
+  $('#modalName').textContent = p.name;
+  $('#modalRate').innerHTML = `⭐ ${p.rating} · ${p.sold} terjual · <span style="color:#4ade80;font-weight:700">Stok tersedia</span>`;
+  $('#modalDesc').textContent = p.desc;
+
+  $$('#sizeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.size === 'reguler'));
+  $('#qVal').textContent = '1';
+  updateModalPrice();
+
+  $('#modal').classList.add('open');
+  document.body.classList.add('locked');
+}
+
+function updateModalPrice(){
+  const p = PRODUCTS.find(x => x.id === modalState.id);
+  const unit = modalState.size === 'large' ? Math.round(p.price * 1.9 / 500) * 500 : p.price;
+  $('#modalPrice').textContent = rupiah(unit * modalState.qty);
+}
+
+function closeModal(){
+  $('#modal').classList.remove('open');
+  if(!drawer.classList.contains('open')) document.body.classList.remove('locked');
+}
+
+$('#closeModal').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+
+$$('#sizeChips .chip').forEach(c => c.addEventListener('click', () => {
+  $$('#sizeChips .chip').forEach(x => x.classList.remove('active'));
+  c.classList.add('active');
+  modalState.size = c.dataset.size;
+  updateModalPrice();
+}));
+
+$('#qPlus').addEventListener('click', () => { modalState.qty = Math.min(modalState.qty + 1, 99); $('#qVal').textContent = modalState.qty; updateModalPrice(); });
+$('#qMinus').addEventListener('click', () => { modalState.qty = Math.max(modalState.qty - 1, 1); $('#qVal').textContent = modalState.qty; updateModalPrice(); });
+
+$('#modalAdd').addEventListener('click', () => {
+  addToCart(modalState.id, modalState.size, modalState.qty);
+  closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeModal();
+    closeDrawer();
+  }
+});
+
+/* =========================================================
+   TESTIMONIAL SLIDER
+========================================================= */
+(function slider(){
+  const track = $('#testiTrack');
+  const prev = $('#prevTesti'), next = $('#nextTesti');
+  let index = 0;
+
+  function perView(){
+    if(window.innerWidth <= 760) return 1;
+    if(window.innerWidth <= 980) return 2;
+    return 3;
+  }
+  function maxIndex(){
+    return Math.max(0, track.children.length - perView());
+  }
+  function update(){
+    index = Math.min(index, maxIndex());
+    const card = track.children[0];
+    const gap = parseFloat(getComputedStyle(track).gap) || 22;
+    const w = card.getBoundingClientRect().width + gap;
+    track.style.transform = `translateX(${-index * w}px)`;
+    prev.disabled = index === 0;
+    next.disabled = index >= maxIndex();
+  }
+  prev.addEventListener('click', () => { index = Math.max(0, index - 1); update(); });
+  next.addEventListener('click', () => { index = Math.min(maxIndex(), index + 1); update(); });
+  window.addEventListener('resize', update);
+  setTimeout(update, 100);
+
+  // auto play
+  setInterval(() => {
+    if(document.hidden) return;
+    index = index >= maxIndex() ? 0 : index + 1;
+    update();
+  }, 5200);
+})();
+
+/* =========================================================
+   FAQ
+========================================================= */
+$$('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    $$('.faq-item').forEach(o => {
+      o.classList.remove('open');
+      o.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+/* =========================================================
+   FORMS
+========================================================= */
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#cName').value.trim();
+  toast(`Terima kasih ${name}! Pesanmu terkirim 🌸`);
+  e.target.reset();
+});
+
+$('#nlForm').addEventListener('submit', e => {
+  e.preventDefault();
+  toast('Berhasil berlangganan! Cek inbox ya 💌');
+  e.target.reset();
+});
+
+/* =========================================================
+   SMOOTH ANCHOR OFFSET
+========================================================= */
+$$('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if(id.length < 2) return;
+    const target = document.querySelector(id);
+    if(!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 72;
+    window.scrollTo({top, behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
